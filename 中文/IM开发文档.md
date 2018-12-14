@@ -1,4 +1,4 @@
-# 萝卜丝·在线客服开发文档
+# 萝卜丝·IM开发文档
 
 萝卜丝·云客服提供四种集成方法：
 
@@ -64,6 +64,22 @@ pod 'HCSStarRatingView'
 > 获取联系人列表接口
 
 ```c++
+// 从本地数据库读取数据
+self.mContactArray = [BDCoreApis getContacts];
+```
+
+```c++
+// 从远程服务器加载数据
+[BDCoreApis getContactsResultSuccess:^(NSDictionary *dict) {
+    //
+} resultFailed:^(NSError *error) {
+    //
+}];
+```
+
+```c++
+// 发起一对一会，其中参数为BDContactModel
+[BDUIApis agentPushChat:self.navigationController withContactModel:self.mContactModel];
 ```
 
 ## 群组接口
@@ -71,16 +87,35 @@ pod 'HCSStarRatingView'
 > 获取群组列表接口
 
 ```c++
+// 从本地数据库读取数据
+self.mGroupArray = [BDCoreApis getGroups];
+```
+
+```c++
+// 从远程服务器加载数据
+[BDCoreApis getGroupsResultSuccess:^(NSDictionary *dict) {
+    //
+} resultFailed:^(NSError *error) {
+    //
+}];
 ```
 
 > 创建群组接口
 
 ```c++
+// 参数1：群组昵称，参数2：群组成员Uid数组，具体用法参考Demo中KFContactSelectViewController.m文件
+[[BDCoreApis sharedInstance] agentGroupCreate:nickname selectedContacts:selectedContactUids resultSuccess:^(NSDictionary *dict) {
+    //
+} resultFailed:^(NSError *error) {
+    //
+}];
 ```
 
 > 进入群聊接口
 
 ```c++
+// 进入群组，其中参数为BDGroupModel
+[BDUIApis agentPushChat:self.navigationController withGroupModel:self.mGroupModel];
 ```
 
 ## 会话接口
@@ -88,11 +123,24 @@ pod 'HCSStarRatingView'
 > 获取会话列表接口
 
 ```c++
+// 从本地数据库读取数据
+self.mThreadArray = [BDCoreApis getThreads];
+```
+
+```c++
+// 从远程服务器加载数据
+[BDCoreApis getThreadResultSuccess:^(NSDictionary *dict) {
+    //
+} resultFailed:^(NSError *error) {
+    //
+}];
 ```
 
 > 进入会话接口
 
 ```c++
+// 参数类型为BDThreadModel
+[BDUIApis agentPushChat:self.navigationController withThreadModel:threadModel];
 ```
 
 ## 排队接口
@@ -100,6 +148,17 @@ pod 'HCSStarRatingView'
 > 获取排队列表接口
 
 ```c++
+// 从本地数据库读取数据
+self.mQueueArray = [BDCoreApis getQueues];
+```
+
+```c++
+// 从远程服务器加载数据
+[BDCoreApis getQueueResultSuccess:^(NSDictionary *dict) {
+    //
+} resultFailed:^(NSError *error) {
+    //
+}];
 ```
 
 > 接入排队接口
@@ -112,11 +171,35 @@ pod 'HCSStarRatingView'
 > 设置自动回复接口
 
 ```c++
+// 仅设置本地数据
+[BDSettings setAutoReplyContent:@"外出就餐，请稍后"];
+```
+
+```c++
+// 设置服务器状态，参数1：自动回复为TRUE,否则设置为FALSE；参数2：设置自动回复内容
+// 具体用法参考ByteDeskDemo中KFSettingsViewController.m文件
+[BDCoreApis agentUpdateAutoReply:TRUE withContent:@"外出就餐，请稍后" resultSuccess:^(NSDictionary *dict) {
+    //
+} resultFailed:^(NSError *error) {
+    //
+}];
 ```
 
 > 设置接待状态接口
 
 ```c++
+// 仅设置本地数据
+[BDSettings setAcceptStatus:@"在线"];
+```
+
+```c++
+// 设置服务器状态
+// 具体用法参考ByteDeskDemo中KFSettingsViewController.m文件
+[BDCoreApis agentSetAcceptStatus:BD_USER_STATUS_ONLINE resultSuccess:^(NSDictionary *dict) {
+    //
+} resultFailed:^(NSError *error) {
+    DDLogError(@"%s %@", __PRETTY_FUNCTION__, error);
+}];
 ```
 
 ## 其他接口
@@ -124,4 +207,9 @@ pod 'HCSStarRatingView'
 > 退出登录接口
 
 ```c++
+[BDCoreApis logoutResultSuccess:^(NSDictionary *dict) {
+    //
+} resultFailed:^(NSError *error) {
+    //
+}];
 ```
