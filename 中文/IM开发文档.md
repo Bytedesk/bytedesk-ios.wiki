@@ -55,12 +55,18 @@ pod 'CocoaLumberjack'
 - #import <bytedesk-core/bdcore.h>
 - #import <bytedesk-ui/bdui.h>
 
+## 注册接口
+
 ## 登录接口
 
 - 获取appkey：登录后台->所有设置->应用管理->APP->appkey列
 - 获取subDomain，也即企业号：登录后台->所有设置->客服账号->企业号
 
 > 登录接口，默认用户名登录，系统自动生成一串数字作为用户名，其中appkey和企业号需要替换为真实值
+
+```c++
+
+```
 
 ## 联系人接口
 
