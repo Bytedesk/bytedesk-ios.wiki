@@ -42,7 +42,7 @@ pod 'bytedesk-ui'
 > 第五步：在ViewController.m打开在线客服会话窗口
 
 ```c++
-[BDUIApis pushWorkGroupChat:self.navigationController withWorkGroupWid:DEFAULT_TEST_WID withTitle:kDefaultTitle];
+
 ```
 
 > 第六步：在Info.plist添加 相册 + 拍照 权限，可参考demo
