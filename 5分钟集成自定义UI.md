@@ -112,10 +112,10 @@ end
 
 > 第三步：项目添加bytedesk-ui.framework
 
-![选择binary](../img/select-binary.png)
+![选择binary](./img/select-binary.png)
 <!-- <img src="../img/select-binary.png"/> -->
 
-![选择framework](../img/choose-framework.png)
+![选择framework](./img/choose-framework.png)
 <!-- <img src="../img/choose-framework.png"/> -->
 
 > 第四步：在AppDelegate.m文件中添加头文件
@@ -149,7 +149,7 @@ end
 
 > 第九步：如果要在真机运行，需要修改项目Scheme为Release
 
-![选择binary](../img/scheme-release.jpg)
+![选择binary](./img/scheme-release.jpg)
 <!-- <img src="../img/scheme-release.jpg"/> -->
 
 ## 集成完毕
