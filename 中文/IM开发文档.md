@@ -9,7 +9,7 @@
 
 > 第一种方式：完全依赖pod集成，在Podfile中添加如下：
 
-```c++
+```c
 pod 'FMDB'
 pod 'MQTTClient'
 pod 'AFNetworking'
@@ -24,7 +24,7 @@ pod 'bytedesk-core'
 
 > 第二种方式：支持自定义界面。首先添加bdui到自己项目中，然后将其添加为项目的依赖，在Podfile中添加如下：
 
-```c++
+```c
 pod 'FMDB'
 pod 'MQTTClient'
 pod 'AFNetworking'
@@ -38,7 +38,7 @@ pod 'bytedesk-core'
 
 > 第三种方式：分别添加bytedesk-core.framework，bytedesk-ui.framework到自己项目中，然后在项目Build Settings中搜索Framework Search Paths, 并将上述两个framework所在路径的文件夹添加进去，如UseLocalFrameworkDemo中：$(PROJECT_DIR)/demo/frameworks，在Podfile中添加如下：
 
-```c++
+```c
 pod 'FMDB'
 pod 'MQTTClient'
 pod 'AFNetworking'
@@ -64,7 +64,7 @@ pod 'CocoaLumberjack'
 
 > 登录接口，默认用户名登录，系统自动生成一串数字作为用户名，其中appkey和企业号需要替换为真实值
 
-```c++
+```c
 
 ```
 
@@ -72,12 +72,12 @@ pod 'CocoaLumberjack'
 
 > 获取联系人列表接口
 
-```c++
+```c
 // 从本地数据库读取数据
 self.mContactArray = [BDCoreApis getContacts];
 ```
 
-```c++
+```c
 // 从远程服务器加载数据
 [BDCoreApis getContactsResultSuccess:^(NSDictionary *dict) {
     //
@@ -86,7 +86,7 @@ self.mContactArray = [BDCoreApis getContacts];
 }];
 ```
 
-```c++
+```c
 // 发起一对一会，其中参数为BDContactModel
 [BDUIApis agentPushChat:self.navigationController withContactModel:self.mContactModel];
 ```
@@ -95,12 +95,12 @@ self.mContactArray = [BDCoreApis getContacts];
 
 > 获取群组列表接口
 
-```c++
+```c
 // 从本地数据库读取数据
 self.mGroupArray = [BDCoreApis getGroups];
 ```
 
-```c++
+```c
 // 从远程服务器加载数据
 [BDCoreApis getGroupsResultSuccess:^(NSDictionary *dict) {
     //
@@ -111,7 +111,7 @@ self.mGroupArray = [BDCoreApis getGroups];
 
 > 创建群组接口
 
-```c++
+```c
 // 参数1：群组昵称，参数2：群组成员Uid数组，具体用法参考Demo中KFContactSelectViewController.m文件
 [[BDCoreApis sharedInstance] agentGroupCreate:nickname selectedContacts:selectedContactUids resultSuccess:^(NSDictionary *dict) {
     //
@@ -122,7 +122,7 @@ self.mGroupArray = [BDCoreApis getGroups];
 
 > 进入群聊接口
 
-```c++
+```c
 // 进入群组，其中参数为BDGroupModel
 [BDUIApis agentPushChat:self.navigationController withGroupModel:self.mGroupModel];
 ```
@@ -131,12 +131,12 @@ self.mGroupArray = [BDCoreApis getGroups];
 
 > 获取会话列表接口
 
-```c++
+```c
 // 从本地数据库读取数据
 self.mThreadArray = [BDCoreApis getThreads];
 ```
 
-```c++
+```c
 // 从远程服务器加载数据
 [BDCoreApis getThreadResultSuccess:^(NSDictionary *dict) {
     //
@@ -147,7 +147,7 @@ self.mThreadArray = [BDCoreApis getThreads];
 
 > 进入会话接口
 
-```c++
+```c
 // 参数类型为BDThreadModel
 [BDUIApis agentPushChat:self.navigationController withThreadModel:threadModel];
 ```
@@ -156,12 +156,12 @@ self.mThreadArray = [BDCoreApis getThreads];
 
 > 获取排队列表接口
 
-```c++
+```c
 // 从本地数据库读取数据
 self.mQueueArray = [BDCoreApis getQueues];
 ```
 
-```c++
+```c
 // 从远程服务器加载数据
 [BDCoreApis getQueueResultSuccess:^(NSDictionary *dict) {
     //
@@ -172,19 +172,19 @@ self.mQueueArray = [BDCoreApis getQueues];
 
 > 接入排队接口
 
-```c++
+```c
 ```
 
 ## 设置接口
 
 > 设置自动回复接口
 
-```c++
+```c
 // 仅设置本地数据
 [BDSettings setAutoReplyContent:@"外出就餐，请稍后"];
 ```
 
-```c++
+```c
 // 设置服务器状态，参数1：自动回复为TRUE,否则设置为FALSE；参数2：设置自动回复内容
 // 具体用法参考ByteDeskDemo中KFSettingsViewController.m文件
 [BDCoreApis agentUpdateAutoReply:TRUE withContent:@"外出就餐，请稍后" resultSuccess:^(NSDictionary *dict) {
@@ -196,12 +196,12 @@ self.mQueueArray = [BDCoreApis getQueues];
 
 > 设置接待状态接口
 
-```c++
+```c
 // 仅设置本地数据
 [BDSettings setAcceptStatus:@"在线"];
 ```
 
-```c++
+```c
 // 设置服务器状态
 // 具体用法参考ByteDeskDemo中KFSettingsViewController.m文件
 [BDCoreApis agentSetAcceptStatus:BD_USER_STATUS_ONLINE resultSuccess:^(NSDictionary *dict) {
@@ -215,7 +215,7 @@ self.mQueueArray = [BDCoreApis getQueues];
 
 > 退出登录接口
 
-```c++
+```c
 [BDCoreApis logoutResultSuccess:^(NSDictionary *dict) {
     //
 } resultFailed:^(NSError *error) {
